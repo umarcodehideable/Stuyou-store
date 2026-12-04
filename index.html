@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stuyou Apps – Official apps from Stuyou</title>
+<meta name="description" content="Stuyou Apps is the official store for apps made by Stuyou, Addu City, Maldives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --ink:#14161f; --muted:#646a7d; --line:#e6e8ef;
+    --brand:#4f46e5; --brand2:#06b6d4; --ok:#16a34a; --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:10;background:rgba(246,247,251,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+  .logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-size:20px}
+  .logo span{color:var(--brand)}
+  .search{flex:1;max-width:380px;position:relative}
+  .search input{width:100%;padding:11px 16px 11px 42px;border:1px solid var(--line);border-radius:999px;font:inherit;background:#fff;outline:none}
+  .search input:focus{border-color:var(--brand)}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+
+  /* Hero */
+  .hero{padding:56px 0 36px;text-align:center}
+  .badge{display:inline-flex;gap:8px;align-items:center;background:#eef2ff;color:var(--brand);font-weight:600;font-size:13px;padding:6px 14px;border-radius:999px}
+  .hero h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:18px 0 14px;font-weight:800;letter-spacing:-1px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);max-width:560px;margin:0 auto;font-size:17px}
+  .stats{display:flex;justify-content:center;gap:28px;margin-top:28px;flex-wrap:wrap}
+  .stat b{display:block;font-size:22px}
+  .stat small{color:var(--muted)}
+
+  /* Apps */
+  .section-title{display:flex;justify-content:space-between;align-items:end;margin:20px 0 18px}
+  .section-title h2{font-size:24px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+  .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-bottom:60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:16px;transition:.2s;cursor:pointer}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,22,31,.08)}
+  .card-top{display:flex;gap:14px;align-items:center}
+  .icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:800;flex-shrink:0}
+  .card h3{font-size:19px}
+  .meta{color:var(--muted);font-size:13px}
+  .card p{color:var(--muted);font-size:15px;flex:1}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:12px;background:var(--bg);padding:4px 10px;border-radius:999px;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-weight:700;border:none;cursor:pointer;font:inherit;font-weight:700}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:var(--brand)}
+  .btn-light{background:var(--bg);color:var(--ink)}
+  .empty{text-align:center;color:var(--muted);padding:40px;grid-column:1/-1}
+
+  /* How to install */
+  .how{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;margin-bottom:60px}
+  .how h2{margin-bottom:6px}
+  .how > p{color:var(--muted);margin-bottom:22px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .step{background:var(--bg);border-radius:16px;padding:18px}
+  .step .n{width:32px;height:32px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+  .step p{color:var(--muted);font-size:14px}
+
+  /* Modal */
+  .overlay{position:fixed;inset:0;background:rgba(20,22,31,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .overlay.open{display:flex}
+  .modal{background:#fff;border-radius:24px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:28px;position:relative}
+  .close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:none;background:var(--bg);cursor:pointer;font-size:18px}
+  .modal .card-top{margin-bottom:18px}
+  .modal h3{font-size:24px}
+  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+  .info div{background:var(--bg);border-radius:14px;padding:12px;text-align:center}
+  .info b{display:block}
+  .info small{color:var(--muted);font-size:12px}
+  .modal h4{margin:18px 0 8px}
+  .modal ul{padding-left:20px;color:var(--muted)}
+  .modal .btn{width:100%;margin-top:20px;padding:15px}
+  .note{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+
+  .getapp{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:var(--radius);padding:22px 26px;margin:0 0 30px}
+  .getapp b{font-size:18px;display:block}
+  .getapp .btn{background:#fff;color:var(--ink)}
+  .btn-ok{background:var(--ok);color:#fff}
+  .btn[disabled]{opacity:.85;cursor:default}
+  .in-app .web-only{display:none!important}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media(max-width:640px){.search{display:none}.info{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><div class="logo-mark">S</div>Stuyou <span>Apps</span></a>
+    <label class="search">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search Stuyou apps">
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="badge">✓ Official apps from Stuyou</div>
+    <h1>Apps made in the Maldives, <em>for everyone.</em></h1>
+    <p>Stuyou Apps is the safe home of every app built by Stuyou in Addu City. Download directly, free, with no account needed.</p>
+    <div class="stats">
+      <div class="stat"><b id="appCount">0</b><small>Apps</small></div>
+      <div class="stat"><b>Free</b><small>Every download</small></div>
+      <div class="stat"><b>Signed</b><small>By Stuyou</small></div>
+    </div>
+  </section>
+
+  <div class="getapp web-only">
+    <div><b>Get the Stuyou Apps app</b><span>Install it once, then install every Stuyou app with one tap.</span></div>
+    <a class="btn" href="apps/stuyou-apps.apk" download>⬇ Download Stuyou Apps</a>
+  </div>
+
+  <div class="section-title">
+    <h2>All apps</h2>
+    <div class="filters" id="filters"></div>
+  </div>
+  <section class="grid" id="grid"></section>
+
+  <section class="how web-only" id="how">
+    <h2>How to install an app</h2>
+    <p>Stuyou apps are downloaded straight from this site. Android asks once for permission, which is normal.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>Tap Download</b><p>The APK file saves to your phone's Downloads folder.</p></div>
+      <div class="step"><div class="n">2</div><b>Open the file</b><p>Tap the downloaded file in your notifications or Files app.</p></div>
+      <div class="step"><div class="n">3</div><b>Allow install</b><p>If asked, tap Settings → turn on "Allow from this source", then go back.</p></div>
+      <div class="step"><div class="n">4</div><b>Tap Install</b><p>Done! Open the app from your home screen.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Stuyou · Faredheevilla, Addu City, Maldives</span>
+    <span>Contact: stuyoucode90@protonmail.com</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+/* ======================================================
+   ADD YOUR APPS HERE
+   To add a new app, copy one { ... } block, paste it
+   below the last one, and change the details.
+   Put the APK file in the "apps" folder next to this page.
+   ====================================================== */
+const APPS = [
+  {
+    id: "getsoun",
+    name: "Getsoun",
+    tagline: "Social media for everyone",
+    category: "Social",
+    version: "1.0.0",
+    size: "10 MB",
+    android: "Android 7+",
+    icon: "G",
+    color: "linear-gradient(135deg,#16a34a,#22c55e)",
+    file: "apps/getsoun.apk",
+    packageName: "com.webapp.getsoun",
+    versionName: "11.11.11",   // the version written INSIDE the APK file
+    description: "Share photos and videos, follow friends and companies, and chat with smart bots. Separate spaces for girls and boys keep everyone comfortable.",
+    features: ["Photo and video posts", "Girls, Boys, Company and Bot sections", "Follow people and companies", "Tag bots with #botname for AI answers"],
+    website: "https://getsoun.com"
+  },
+  {
+    id: "dua-app",
+    name: "Dua App",
+    tagline: "Daily duas in Arabic and Dhivehi",
+    category: "Islamic",
+    version: "1.0.0",
+    size: "13 MB",
+    android: "Android 7+",
+    icon: "☾",
+    color: "linear-gradient(135deg,#0f766e,#14b8a6)",
+    file: "apps/dua-app.apk",
+    packageName: "com.stuyou.dua",
+    versionName: "1.0.0",      // the version written INSIDE the APK file
+    description: "A beautiful collection of duas in Arabic with Dhivehi meaning, with audio, favorites and a built-in tasbeeh counter.",
+    features: ["Arabic and Dhivehi duas", "Listen to audio", "Save your favorites", "Tasbeeh counter"],
+    website: ""
+  }
+];
+
+const grid = document.getElementById("grid");
+const filtersEl = document.getElementById("filters");
+const searchEl = document.getElementById("search");
+const overlay = document.getElementById("overlay");
+const modal = document.getElementById("modal");
+let activeCat = "All";
+let openId = null;
+
+/* ---- Inside the Stuyou Apps phone app, the app gives us "StuyouStore" ---- */
+const IN_APP = typeof window.StuyouStore !== "undefined";
+if (IN_APP) document.body.classList.add("in-app");
+const busy = {};   // id -> percent while installing
+
+function installedVersion(a){
+  try { return IN_APP && a.packageName ? StuyouStore.installedVersion(a.packageName) : ""; } catch(e){ return ""; }
+}
+function actionButton(a, big){
+  const style = big ? "" : "flex:1";
+  if (!IN_APP) {
+    return `<a class="btn btn-primary" style="${style}" href="${a.file}" download data-stop>⬇ Download${big ? " " + esc(a.name) + " – Free" : ""}</a>`;
+  }
+  if (a.id in busy) {
+    const p = busy[a.id];
+    return `<button class="btn btn-primary" style="${style}" disabled>${p >= 100 ? "Installing…" : "Downloading " + p + "%"}</button>`;
+  }
+  const v = installedVersion(a);
+  if (!v)              return `<button class="btn btn-primary" style="${style}" data-install="${a.id}">⬇ Install</button>`;
+  if (v !== (a.versionName || a.version)) return `<button class="btn btn-primary" style="${style}" data-install="${a.id}">↻ Update</button>`;
+  return `<button class="btn btn-ok" style="${style}" data-open="${a.id}">Open</button>`;
+}
+function refreshAll(){ renderApps(); if (openId) openApp(openId); }
+
+/* Called by the phone app */
+window.onStuyouProgress = (id, p) => { busy[id] = p; refreshAll(); };
+window.onStuyouDone = (id, status, msg) => {
+  delete busy[id]; refreshAll();
+  if (status === "error") alert(msg);
+};
+window.onStuyouRefresh = refreshAll;
+
+document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("appCount").textContent = APPS.length;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderFilters(){
+  const cats = ["All", ...new Set(APPS.map(a => a.category))];
+  filtersEl.innerHTML = cats.map(c =>
+    `<button class="chip ${c===activeCat?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+}
+
+function renderApps(){
+  const q = searchEl.value.trim().toLowerCase();
+  const list = APPS.filter(a =>
+    (activeCat==="All" || a.category===activeCat) &&
+    (a.name+a.tagline+a.description).toLowerCase().includes(q));
+  grid.innerHTML = list.length ? list.map(a => `
+    <article class="card" data-id="${a.id}">
+      <div class="card-top">
+        <div class="icon" style="background:${a.color}">${esc(a.icon)}</div>
+        <div><h3>${esc(a.name)}</h3><div class="meta">${esc(a.tagline)}</div></div>
+      </div>
+      <p>${esc(a.description)}</p>
+      <div class="tags"><span class="tag">${esc(a.category)}</span><span class="tag">v${esc(a.version)}</span><span class="tag">Free</span></div>
+      <div style="display:flex;gap:10px">
+        ${actionButton(a, false)}
+        <button class="btn btn-light" data-more="${a.id}">Details</button>
+      </div>
+    </article>`).join("") : `<div class="empty">No apps found.</div>`;
+}
+
+function openApp(id){
+  const a = APPS.find(x => x.id === id); if(!a) return;
+  modal.innerHTML = `
+    <button class="close" aria-label="Close">✕</button>
+    <div class="card-top">
+      <div class="icon" style="background:${a.color}">${esc(a.icon)}</div>
+      <div><h3>${esc(a.name)}</h3><div class="meta">by Stuyou · ${esc(a.category)}</div></div>
+    </div>
+    <p style="color:var(--muted)">${esc(a.description)}</p>
+    <div class="info">
+      <div><b>${esc(a.version)}</b><small>Version</small></div>
+      <div><b>${esc(a.size)}</b><small>Size</small></div>
+      <div><b>${esc(a.android)}</b><small>Needs</small></div>
+    </div>
+    <h4>What you get</h4>
+    <ul>${a.features.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+    ${a.website ? `<h4>Website</h4><a href="${a.website}" target="_blank" style="color:var(--brand)">${esc(a.website)}</a>` : ""}
+    ${actionButton(a, true)}
+    <div class="note">Signed and published by Stuyou.<span class="web-only"> <a href="#how" style="color:var(--brand)" onclick="closeModal()">How to install?</a></span></div>`;
+  openId = id;
+  overlay.classList.add("open");
+}
+function closeModal(){ overlay.classList.remove("open"); openId = null; }
+
+/* Install / Open buttons (phone app only) */
+document.addEventListener("click", e => {
+  const ins = e.target.closest("[data-install]");
+  const opn = e.target.closest("[data-open]");
+  if (!ins && !opn) return;
+  e.stopPropagation();
+  const a = APPS.find(x => x.id === (ins ? ins.dataset.install : opn.dataset.open));
+  if (opn) { StuyouStore.open(a.packageName); return; }
+  busy[a.id] = 0; refreshAll();
+  StuyouStore.install(a.id, new URL(a.file, location.href).href);
+}, true);
+
+filtersEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]"); if(!b) return;
+  activeCat = b.dataset.cat; renderFilters(); renderApps();
+});
+searchEl.addEventListener("input", renderApps);
+grid.addEventListener("click", e => {
+  const more = e.target.closest("[data-more]");
+  if (more) { openApp(more.dataset.more); return; }
+  const card = e.target.closest(".card");
+  if (card && !e.target.closest("a,button")) openApp(card.dataset.id);
+});
+overlay.addEventListener("click", e => { if (e.target===overlay || e.target.closest(".close")) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key==="Escape") closeModal(); });
+
+renderFilters(); renderApps();
+</script>
+</body>
+</html>
