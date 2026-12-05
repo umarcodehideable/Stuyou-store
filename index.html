@@ -214,6 +214,8 @@ let openId = null;
 /* ---- Inside the Stuyou Apps phone app, the app gives us "StuyouStore" ---- */
 const IN_APP = typeof window.StuyouStore !== "undefined";
 if (IN_APP) document.body.classList.add("in-app");
+/* Inside the Stuyou Apps app (Android app view): hide the "Get the app" banner */
+if (/; wv\)/.test(navigator.userAgent)) document.querySelectorAll(".getapp").forEach(el => el.style.display = "none");
 const busy = {};   // id -> percent while installing
 
 function installedVersion(a){
