@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="color-scheme:dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,8 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f6f7fb; --card:#fff; --ink:#14161f; --muted:#646a7d; --line:#e6e8ef;
-    --brand:#4f46e5; --brand2:#06b6d4; --ok:#16a34a; --radius:20px;
+    --bg:#0b0d14; --card:#151925; --ink:#eef0f6; --muted:#9aa1b5; --line:#262b3b; --soft:#1d2230;
+    --brand:#818cf8; --brand2:#22d3ee;
+    --ok:#16a34a; --radius:20px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
@@ -20,19 +21,19 @@
   .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 
   /* Header */
-  header{position:sticky;top:0;z-index:10;background:rgba(246,247,251,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:10;background:rgba(11,13,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
   .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
   .logo-mark{width:38px;height:38px;border-radius:50%;object-fit:cover}
   .logo span{color:var(--brand)}
   .search{flex:1;max-width:380px;position:relative}
-  .search input{width:100%;padding:11px 16px 11px 42px;border:1px solid var(--line);border-radius:999px;font:inherit;background:#fff;outline:none}
+  .search input{width:100%;padding:11px 16px 11px 42px;border:1px solid var(--line);border-radius:999px;font:inherit;background:var(--card);color:var(--ink);outline:none}
   .search input:focus{border-color:var(--brand)}
   .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
 
   /* Hero */
   .hero{padding:56px 0 36px;text-align:center}
-  .badge{display:inline-flex;gap:8px;align-items:center;background:#eef2ff;color:var(--brand);font-weight:600;font-size:13px;padding:6px 14px;border-radius:999px}
+  .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(129,140,248,.15);color:var(--brand);font-weight:600;font-size:13px;padding:6px 14px;border-radius:999px}
   .hero h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:18px 0 14px;font-weight:800;letter-spacing:-1px}
   .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p{color:var(--muted);max-width:560px;margin:0 auto;font-size:17px}
@@ -44,11 +45,11 @@
   .section-title{display:flex;justify-content:space-between;align-items:end;margin:20px 0 18px}
   .section-title h2{font-size:24px}
   .filters{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
-  .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+  .chip.active{background:var(--brand);color:#0b0d14;border-color:var(--brand)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-bottom:60px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:16px;transition:.2s;cursor:pointer}
-  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,22,31,.08)}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.45);border-color:#343a50}
   .card-top{display:flex;gap:14px;align-items:center}
   .icon img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
   .icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:800;flex-shrink:0}
@@ -56,31 +57,31 @@
   .meta{color:var(--muted);font-size:13px}
   .card p{color:var(--muted);font-size:15px;flex:1}
   .tags{display:flex;gap:6px;flex-wrap:wrap}
-  .tag{font-size:12px;background:var(--bg);padding:4px 10px;border-radius:999px;color:var(--muted)}
+  .tag{font-size:12px;background:var(--soft);padding:4px 10px;border-radius:999px;color:var(--muted)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-weight:700;border:none;cursor:pointer;font:inherit;font-weight:700}
-  .btn-primary{background:var(--ink);color:#fff}
-  .btn-primary:hover{background:var(--brand)}
-  .btn-light{background:var(--bg);color:var(--ink)}
+  .btn-primary{background:var(--brand);color:#0b0d14}
+  .btn-primary:hover{background:#a5b4fc}
+  .btn-light{background:var(--soft);color:var(--ink)}
   .empty{text-align:center;color:var(--muted);padding:40px;grid-column:1/-1}
 
   /* How to install */
-  .how{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;margin-bottom:60px}
+  .how{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;margin-bottom:60px}
   .how h2{margin-bottom:6px}
   .how > p{color:var(--muted);margin-bottom:22px}
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-  .step{background:var(--bg);border-radius:16px;padding:18px}
+  .step{background:var(--soft);border-radius:16px;padding:18px}
   .step .n{width:32px;height:32px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
   .step p{color:var(--muted);font-size:14px}
 
   /* Modal */
   .overlay{position:fixed;inset:0;background:rgba(20,22,31,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
   .overlay.open{display:flex}
-  .modal{background:#fff;border-radius:24px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:28px;position:relative}
-  .close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:none;background:var(--bg);cursor:pointer;font-size:18px}
+  .modal{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:28px;position:relative}
+  .close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:none;background:var(--soft);color:var(--ink);cursor:pointer;font-size:18px}
   .modal .card-top{margin-bottom:18px}
   .modal h3{font-size:24px}
   .info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-  .info div{background:var(--bg);border-radius:14px;padding:12px;text-align:center}
+  .info div{background:var(--soft);border-radius:14px;padding:12px;text-align:center}
   .info b{display:block}
   .info small{color:var(--muted);font-size:12px}
   .modal h4{margin:18px 0 8px}
@@ -90,8 +91,8 @@
 
   .getapp{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:var(--radius);padding:22px 26px;margin:0 0 30px}
   .getapp b{font-size:18px;display:block}
-  .getapp .btn{background:#fff;color:var(--ink)}
-  .btn-ok{background:var(--ok);color:#fff}
+  .getapp .btn{background:#fff;color:#14161f}
+  .btn-ok{background:#22c55e;color:#0b0d14}
   .btn[disabled]{opacity:.85;cursor:default}
   .in-app .web-only{display:none!important}
   footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
@@ -206,16 +207,16 @@ const APPS = [
     name: "Bear",
     tagline: "A fast, friendly web browser",
     category: "Browser",
-    version: "3.0.0",
+    version: "421.35.087",
     size: "10 MB (Android) · 205 MB (Windows)",
     android: "Android 7+ · Windows 10+",
     icon: "B",
     image: "icons/bear.png",
     color: "linear-gradient(135deg,#8b5a2b,#c08552)",
     file: "apps/bear.apk",              // Android version
-    windowsFile: "https://github.com/umarcodehideable/Stuyou-store/releases/download/bear-3.0.0/Bear_Setup.exe", // Windows version (GitHub Releases)
+    windowsFile: "https://github.com/umarcodehideable/Stuyou-store/releases/download/bear-421.35.087/Bear_Setup.exe", // Windows version (GitHub Releases)
     packageName: "com.webapp.bear",
-    versionName: "5.0.0",               // the version written INSIDE the APK file
+    versionName: "421.35.087",          // the version written INSIDE the APK file
     description: "Bear is Stuyou's own web browser, for Windows and Android. Search the web with Google from Bear's friendly home page.",
     features: ["Fast and simple browsing", "Google search from the Bear home page", "Works on Windows PCs and Android phones", "Free, made in the Maldives"],
     website: ""
